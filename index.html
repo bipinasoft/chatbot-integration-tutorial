@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chatbot Integration Tutorial</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-dark.min.css" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header__content">
+                <h1 class="header__title">AI Chatbot Integration Tutorial</h1>
+                <div class="header__controls">
+                    <button class="btn btn--outline btn--sm" id="themeToggle">
+                        🌙 Dark Mode
+                    </button>
+                    <div class="progress-indicator">
+                        <span class="progress-text">Progress: </span>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="overallProgress"></div>
+                        </div>
+                        <span class="progress-percent" id="progressPercent">0%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="main-layout">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar__content">
+                <h3>Course Modules</h3>
+                <ul class="module-list" id="moduleList">
+                    <!-- Modules will be dynamically generated -->
+                </ul>
+
+                <div class="sidebar__footer">
+                    <div class="completion-stats">
+                        <h4>Your Progress</h4>
+                        <div class="stat-item">
+                            <span>Completed Modules:</span>
+                            <span id="completedModules">0/6</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>Time Invested:</span>
+                            <span id="timeSpent">0 min</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="content">
+            <!-- Welcome Module -->
+            <section class="module" id="overview" data-module="overview">
+                <div class="module__header">
+                    <h2>Welcome to AI Chatbot Integration</h2>
+                    <div class="module__meta">
+                        <span class="badge badge--beginner">Beginner</span>
+                        <span class="time-estimate">15 minutes</span>
+                    </div>
+                </div>
+                
+                <div class="module__content">
+                    <div class="intro-section">
+                        <p>Welcome to the comprehensive AI Chatbot Integration Tutorial! This course is designed specifically for newly onboarded software engineers who want to quickly become productive with chatbot integration work.</p>
+                        
+                        <div class="learning-objectives">
+                            <h3>What You'll Learn</h3>
+                            <ul>
+                                <li>✅ Security fundamentals for AI chatbot systems</li>
+                                <li>✅ Step-by-step integration processes</li>
+                                <li>✅ Best practices for handling sensitive data</li>
+                                <li>✅ Production-ready deployment strategies</li>
+                                <li>✅ Real-world implementation examples</li>
+                            </ul>
+                        </div>
+
+                        <div class="course-outline">
+                            <h3>Course Structure</h3>
+                            <div class="timeline">
+                                <div class="timeline-item">
+                                    <div class="timeline-marker"></div>
+                                    <div class="timeline-content">
+                                        <h4>Prerequisites & Setup</h4>
+                                        <p>Development environment and foundational knowledge</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-marker"></div>
+                                    <div class="timeline-content">
+                                        <h4>Security Fundamentals</h4>
+                                        <p>Data protection and secure coding practices</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-marker"></div>
+                                    <div class="timeline-content">
+                                        <h4>Integration Architecture</h4>
+                                        <p>System design and integration patterns</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-marker"></div>
+                                    <div class="timeline-content">
+                                        <h4>Hands-On Implementation</h4>
+                                        <p>Step-by-step development process</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-marker"></div>
+                                    <div class="timeline-content">
+                                        <h4>Production Deployment</h4>
+                                        <p>Monitoring, maintenance, and optimization</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cta-section">
+                            <button class="btn btn--primary btn--lg" onclick="startLearning()">
+                                Start Your Learning Journey
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Prerequisites Module -->
+            <section class="module hidden" id="prerequisites" data-module="prerequisites">
+                <div class="module__header">
+                    <h2>Prerequisites & Setup</h2>
+                    <div class="module__meta">
+                        <span class="badge badge--beginner">Beginner</span>
+                        <span class="time-estimate">45 minutes</span>
+                    </div>
+                </div>
+                
+                <div class="module__content">
+                    <div class="section-intro">
+                        <p>Before diving into chatbot integration, let's ensure you have the necessary foundation and tools set up properly.</p>
+                    </div>
+
+                    <div class="lesson-section">
+                        <h3>Development Environment Setup</h3>
+                        <div class="checklist">
+                            <div class="checklist-item">
+                                <input type="checkbox" id="prereq1">
+                                <label for="prereq1">Python 3.8+ installed</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="prereq2">
+                                <label for="prereq2">Node.js 16+ installed</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="prereq3">
+                                <label for="prereq3">Git version control</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="prereq4">
+                                <label for="prereq4">Code editor (VS Code recommended)</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="prereq5">
+                                <label for="prereq5">Database system (PostgreSQL/MySQL)</label>
+                            </div>
+                        </div>
+
+                        <div class="code-example">
+                            <div class="code-header">
+                                <span>Environment Verification Script</span>
+                                <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+                            </div>
+                            <pre><code class="language-bash"># Verify your development environment
+python --version  # Should be 3.8+
+node --version    # Should be 16+
+git --version     # Any recent version
+pip --version     # Package manager for Python
+
+# Create virtual environment for Python projects
+python -m venv chatbot_env
+source chatbot_env/bin/activate  # On Windows: chatbot_env\Scripts\activate
+
+# Install essential packages
+pip install flask sqlalchemy python-dotenv
+npm install express jsonwebtoken bcrypt</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="lesson-section">
+                        <h3>Essential Concepts</h3>
+                        <div class="concept-grid">
+                            <div class="concept-card">
+                                <h4>REST APIs</h4>
+                                <p>Understanding HTTP methods, status codes, and request/response patterns for chatbot communication.</p>
+                            </div>
+                            <div class="concept-card">
+                                <h4>Database Design</h4>
+                                <p>Relational database concepts for storing user data, conversations, and chatbot training information.</p>
+                            </div>
+                            <div class="concept-card">
+                                <h4>Authentication</h4>
+                                <p>User identity verification using tokens, sessions, and secure password handling.</p>
+                            </div>
+                            <div class="concept-card">
+                                <h4>JSON Web Tokens</h4>
+                                <p>Stateless authentication mechanism for secure API communication.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-section">
+                        <h3>Knowledge Check</h3>
+                        <div class="quiz-question">
+                            <p><strong>Which HTTP method is typically used for sending chat messages to a chatbot API?</strong></p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q1" value="GET"> GET</label>
+                                <label><input type="radio" name="q1" value="POST"> POST</label>
+                                <label><input type="radio" name="q1" value="PUT"> PUT</label>
+                                <label><input type="radio" name="q1" value="DELETE"> DELETE</label>
+                            </div>
+                            <button class="btn btn--sm btn--outline" onclick="checkAnswer('q1', 'POST')">Check Answer</button>
+                            <div class="quiz-feedback hidden" id="q1-feedback"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Security Module -->
+            <section class="module hidden" id="security" data-module="security">
+                <div class="module__header">
+                    <h2>Security Fundamentals</h2>
+                    <div class="module__meta">
+                        <span class="badge badge--intermediate">Intermediate</span>
+                        <span class="time-estimate">90 minutes</span>
+                    </div>
+                </div>
+                
+                <div class="module__content">
+                    <div class="warning-box">
+                        <h4>⚠️ Security First Mindset</h4>
+                        <p>Security is not an afterthought in AI chatbot development. Every decision must consider potential security implications.</p>
+                    </div>
+
+                    <div class="lesson-section">
+                        <h3>Core Security Principles</h3>
+                        <div class="principles-grid">
+                            <div class="principle-card">
+                                <h4>🔒 Principle of Least Privilege</h4>
+                                <p>Grant users and systems only the minimum access required to perform their functions.</p>
+                                <div class="example-box">
+                                    <strong>Example:</strong> Chatbot should only access user data that is explicitly authorized and necessary for the conversation.
+                                </div>
+                            </div>
+                            <div class="principle-card">
+                                <h4>🛡️ Defense in Depth</h4>
+                                <p>Implement multiple layers of security controls.</p>
+                                <div class="example-box">
+                                    <strong>Example:</strong> Use authentication, authorization, input validation, and encryption together.
+                                </div>
+                            </div>
+                            <div class="principle-card">
+                                <h4>📊 Data Minimization</h4>
+                                <p>Collect and process only the data that is necessary.</p>
+                                <div class="example-box">
+                                    <strong>Example:</strong> Avoid storing sensitive information in chat logs unless absolutely required.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lesson-section">
+                        <h3>Secure Authentication Implementation</h3>
+                        <div class="code-example">
+                            <div class="code-header">
+                                <span>Secure User Authentication</span>
+                                <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+                            </div>
+                            <pre><code class="language-javascript">// Secure authentication middleware
+const jwt = require('jsonwebtoken');
+const bcrypt = require('bcrypt');
+
+// Authentication middleware
+const authenticateToken = (req, res, next) => {
+  const authHeader = req.headers['authorization'];
+  const token = authHeader && authHeader.split(' ')[1];
+
+  if (!token) {
+    return res.sendStatus(401); // Unauthorized
+  }
+
+  jwt.verify(token, process.env.ACCESS_TOKEN_SECRET, (err, user) => {
+    if (err) return res.sendStatus(403); // Forbidden
+    req.user = user;
+    next();
+  });
+};
+
+// Password hashing function
+const hashPassword = async (password) => {
+  const saltRounds = 12;
+  return await bcrypt.hash(password, saltRounds);
+};
+
+module.exports = { authenticateToken, hashPassword };</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="lesson-section">
+                        <h3>Input Validation & Sanitization</h3>
+                        <div class="security-checklist">
+                            <h4>Always validate user inputs:</h4>
+                            <ul>
+                                <li>✅ Check data types and formats</li>
+                                <li>✅ Sanitize HTML and special characters</li>
+                                <li>✅ Implement length limits</li>
+                                <li>✅ Use allowlists for acceptable values</li>
+                                <li>✅ Escape database queries (prevent SQL injection)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Architecture Module -->
+            <section class="module hidden" id="architecture" data-module="architecture">
+                <div class="module__header">
+                    <h2>Integration Architecture</h2>
+                    <div class="module__meta">
+                        <span class="badge badge--intermediate">Intermediate</span>
+                        <span class="time-estimate">75 minutes</span>
+                    </div>
+                </div>
+                
+                <div class="module__content">
+                    <div class="lesson-section">
+                        <h3>System Architecture Overview</h3>
+                        <div class="architecture-diagram">
+                            <div class="arch-component">
+                                <div class="component-box user">User Interface</div>
+                                <div class="arrow">↓</div>
+                            </div>
+                            <div class="arch-component">
+                                <div class="component-box api">API Gateway</div>
+                                <div class="arrow">↓</div>
+                            </div>
+                            <div class="arch-component">
+                                <div class="component-box auth">Authentication</div>
+                                <div class="arrow">↓</div>
+                            </div>
+                            <div class="arch-component">
+                                <div class="component-box chatbot">Chatbot Service</div>
+                                <div class="arrow">↓</div>
+                            </div>
+                            <div class="arch-component">
+                                <div class="component-box db">Database</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lesson-section">
+                        <h3>API Design Patterns</h3>
+                        <div class="pattern-tabs">
+                            <div class="tab-buttons">
+                                <button class="tab-btn active" onclick="showTab('rest')">REST API</button>
+                                <button class="tab-btn" onclick="showTab('websocket')">WebSocket</button>
+                                <button class="tab-btn" onclick="showTab('graphql')">GraphQL</button>
+                            </div>
+                            
+                            <div class="tab-content active" id="rest">
+                                <h4>RESTful API Design</h4>
+                                <div class="code-example">
+                                    <pre><code class="language-javascript">// RESTful endpoints for chatbot
+GET    /api/conversations      // List user conversations
+POST   /api/conversations      // Create new conversation
+GET    /api/conversations/:id  // Get specific conversation
+POST   /api/conversations/:id/messages  // Send message
+DELETE /api/conversations/:id  // Delete conversation</code></pre>
+                                </div>
+                            </div>
+                            
+                            <div class="tab-content" id="websocket">
+                                <h4>Real-time Communication</h4>
+                                <div class="code-example">
+                                    <pre><code class="language-javascript">// WebSocket implementation for real-time chat
+const io = require('socket.io')(server);
+
+io.on('connection', (socket) => {
+  socket.on('join_conversation', (conversationId) => {
+    socket.join(conversationId);
+  });
+
+  socket.on('send_message', async (data) => {
+    // Process message and generate response
+    const response = await chatbotService.processMessage(data);
+    io.to(data.conversationId).emit('new_message', response);
+  });
+});</code></pre>
+                                </div>
+                            </div>
+                            
+                            <div class="tab-content" id="graphql">
+                                <h4>GraphQL Schema</h4>
+                                <div class="code-example">
+                                    <pre><code class="language-javascript">// GraphQL schema for flexible queries
+type Conversation {
+  id: ID!
+  messages: [Message!]!
+  createdAt: DateTime!
+}
+
+type Query {
+  conversations: [Conversation!]!
+  conversation(id: ID!): Conversation
+}
+
+type Mutation {
+  sendMessage(conversationId: ID!, content: String!): Message!
+}</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Implementation Module -->
+            <section class="module hidden" id="implementation" data-module="implementation">
+                <div class="module__header">
+                    <h2>Hands-On Implementation</h2>
+                    <div class="module__meta">
+                        <span class="badge badge--advanced">Advanced</span>
+                        <span class="time-estimate">120 minutes</span>
+                    </div>
+                </div>
+                
+                <div class="module__content">
+                    <div class="lesson-section">
+                        <h3>Basic Chatbot API Setup</h3>
+                        <div class="code-example">
+                            <div class="code-header">
+                                <span>Flask Chatbot API</span>
+                                <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+                            </div>
+                            <pre><code class="language-python">from flask import Flask, request, jsonify
+from flask_sqlalchemy import SQLAlchemy
+from werkzeug.security import check_password_hash
+import os
+from datetime import datetime
+
+# Initialize Flask app with security configurations
+app = Flask(__name__)
+app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv('DATABASE_URL')
+app.config['SECRET_KEY'] = os.getenv('SECRET_KEY')
+db = SQLAlchemy(app)
+
+class ChatMessage(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, nullable=False)
+    message = db.Column(db.Text, nullable=False)
+    response = db.Column(db.Text)
+    timestamp = db.Column(db.DateTime, default=datetime.utcnow)
+
+@app.route('/api/chat', methods=['POST'])
+def chat_endpoint():
+    # Input validation and sanitization
+    data = request.get_json()
+    if not data or 'message' not in data:
+        return jsonify({'error': 'Invalid input'}), 400
+    
+    # Process chatbot response securely
+    response = process_chat_message(data['message'])
+    return jsonify({'response': response})</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="lesson-section">
+                        <h3>Interactive Lab</h3>
+                        <div class="lab-container">
+                            <h4>Lab 1: Build Your First Chatbot Endpoint</h4>
+                            <div class="lab-instructions">
+                                <p>Complete the following function to handle user messages securely:</p>
+                            </div>
+                            <div class="code-editor">
+                                <textarea id="codeEditor" placeholder="def process_chat_message(message):
+    # Your code here
+    pass">def process_chat_message(message):
+    # Validate input
+    if not message or len(message.strip()) == 0:
+        return "Please provide a valid message"
+    
+    # Sanitize input (remove potential harmful content)
+    sanitized_message = message.strip()[:500]  # Limit length
+    
+    # Simple response logic (replace with AI model)
+    if "hello" in sanitized_message.lower():
+        return "Hello! How can I help you today?"
+    elif "help" in sanitized_message.lower():
+        return "I'm here to assist you. What do you need help with?"
+    else:
+        return "I understand you said: " + sanitized_message
+    
+    return response</textarea>
+                            </div>
+                            <div class="lab-controls">
+                                <button class="btn btn--primary" onclick="runCode()">Run Code</button>
+                                <button class="btn btn--outline" onclick="resetCode()">Reset</button>
+                            </div>
+                            <div class="lab-output" id="labOutput"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Production Module -->
+            <section class="module hidden" id="production" data-module="production">
+                <div class="module__header">
+                    <h2>Production Deployment</h2>
+                    <div class="module__meta">
+                        <span class="badge badge--advanced">Advanced</span>
+                        <span class="time-estimate">60 minutes</span>
+                    </div>
+                </div>
+                
+                <div class="module__content">
+                    <div class="lesson-section">
+                        <h3>Deployment Checklist</h3>
+                        <div class="deployment-checklist">
+                            <div class="checklist-category">
+                                <h4>🚀 Pre-Deployment</h4>
+                                <ul>
+                                    <li>✅ Security audit completed</li>
+                                    <li>✅ Performance testing passed</li>
+                                    <li>✅ Error handling implemented</li>
+                                    <li>✅ Logging and monitoring configured</li>
+                                    <li>✅ Backup procedures in place</li>
+                                </ul>
+                            </div>
+                            <div class="checklist-category">
+                                <h4>📊 Monitoring Setup</h4>
+                                <ul>
+                                    <li>✅ Application performance monitoring</li>
+                                    <li>✅ Error tracking and alerting</li>
+                                    <li>✅ User analytics and feedback</li>
+                                    <li>✅ Security incident detection</li>
+                                    <li>✅ Resource usage monitoring</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lesson-section">
+                        <h3>Maintenance Best Practices</h3>
+                        <div class="best-practices-grid">
+                            <div class="practice-card">
+                                <h4>Regular Updates</h4>
+                                <p>Keep dependencies updated and apply security patches promptly.</p>
+                            </div>
+                            <div class="practice-card">
+                                <h4>Performance Optimization</h4>
+                                <p>Monitor response times and optimize database queries regularly.</p>
+                            </div>
+                            <div class="practice-card">
+                                <h4>User Feedback</h4>
+                                <p>Collect and analyze user feedback to improve chatbot responses.</p>
+                            </div>
+                            <div class="practice-card">
+                                <h4>Compliance Monitoring</h4>
+                                <p>Ensure ongoing compliance with data protection regulations.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Navigation Controls -->
+            <div class="module-navigation">
+                <button class="btn btn--outline" id="prevBtn" onclick="previousModule()" disabled>
+                    ← Previous
+                </button>
+                <button class="btn btn--primary" id="nextBtn" onclick="nextModule()">
+                    Next →
+                </button>
+                <button class="btn btn--secondary" id="completeBtn" onclick="completeModule()" style="display: none;">
+                    Mark Complete
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- GitHub Repository Scaffold Modal -->
+    <div class="modal hidden" id="repoModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>GitHub Repository Scaffold</h3>
+                <button class="modal-close" onclick="closeModal('repoModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Here's a complete GitHub repository structure for your AI chatbot integration project:</p>
+                <div class="code-example">
+                    <pre><code class="language-text">chatbot-integration-project/
+├── README.md
+├── requirements.txt
+├── package.json
+├── .env.example
+├── .gitignore
+├── docker-compose.yml
+├── src/
+│   ├── api/
+│   │   ├── __init__.py
+│   │   ├── app.py
+│   │   ├── auth.py
+│   │   ├── chatbot.py
+│   │   └── models.py
+│   ├── frontend/
+│   │   ├── index.html
+│   │   ├── style.css
+│   │   └── app.js
+│   └── tests/
+│       ├── test_api.py
+│       ├── test_auth.py
+│       └── test_chatbot.py
+├── docs/
+│   ├── API.md
+│   ├── SECURITY.md
+│   └── DEPLOYMENT.md
+└── scripts/
+    ├── setup.sh
+    └── deploy.sh</code></pre>
+                </div>
+                <button class="btn btn--primary" onclick="downloadScaffold()">Download Template</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
